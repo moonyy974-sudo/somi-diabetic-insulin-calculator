@@ -1,0 +1,5 @@
+{
+  "name": "소미당뇨 인슐린 계산기",
+  "description": "식단 입력 기반 탄수화물 계산 및 인슐린 투여량 계산기",
+  "requestFramePermissions": []
+}
