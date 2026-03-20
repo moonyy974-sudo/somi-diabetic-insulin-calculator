@@ -1,97 +1,13 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>SOMI 인슐린 계산기</title>
-    <style>
-        :root { --primary-color: #4A90E2; --bg-color: #f4f7f6; }
-        body { font-family: -apple-system, sans-serif; background-color: var(--bg-color); margin: 0; padding: 20px; display: flex; justify-content: center; }
-        .card { background: white; padding: 25px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
-        h2 { color: var(--primary-color); text-align: center; margin-bottom: 25px; font-size: 1.5rem; }
-        .input-group { margin-bottom: 15px; }
-        label { display: block; margin-bottom: 5px; font-weight: bold; color: #555; font-size: 0.9rem; }
-        input { width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 10px; box-sizing: border-box; font-size: 1.1rem; outline: none; transition: border-color 0.3s; }
-        input:focus { border-color: var(--primary-color); }
-        button { width: 100%; padding: 15px; background-color: var(--primary-color); color: white; border: none; border-radius: 10px; font-size: 1.2rem; font-weight: bold; cursor: pointer; margin-top: 10px; }
-        button:active { transform: scale(0.98); }
-        .result-area { margin-top: 25px; padding: 20px; background: #eef5ff; border-radius: 15px; text-align: center; border: 1px solid #d0e3ff; }
-        .result-label { font-size: 1rem; color: #666; margin-bottom: 5px; }
-        .result-value { font-size: 2.2rem; font-weight: 800; color: #e74c3c; }
-        .footer { font-size: 0.8rem; color: #999; text-align: center; margin-top: 20px; }
-    </style>
-</head>
-<body>
-    <div class="card">
-        <h2>솜이 인슐린 계산기 💉</h2>
-        
-        <div class="input-group">
-            <label>현재 혈당 (mg/dL)</label>
-            <input type="number" id="currentBG" placeholder="예: 180" inputmode="numeric">
-        </div>
-        <div class="input-group">
-            <label>먹을 탄수화물 (g)</label>
-            <input type="number" id="carbs" placeholder="예: 30" inputmode="numeric">
-        </div>
-        <hr style="border: 0.5px solid #eee; margin: 20px 0;">
-        <div class="input-group">
-            <label>탄수화물 계수 (ICR)</label>
-            <input type="number" id="icr" value="15" step="0.1">
-        </div>
-        <div class="input-group">
-            <label>교정 계수 (ISF)</label>
-            <input type="number" id="isf" value="50" step="1">
-        </div>
-
-        <button onclick="calculateInsulin()">계산하기</button>
-
-        <div class="result-area">
-            <div class="result-label">투여할 총 인슐린</div>
-            <div class="result-value" id="totalResult">0.0 <span style="font-size: 1rem;">단위</span></div>
-        </div>
-        
-        <p class="footer">목표 혈당: 100 mg/dL 기준<br>※ 의료진과 상의한 수치로만 참고하세요.</p>
-    </div>
-
-    <script>
-        const TARGET_BG = 100;
-
-        // 로컬 스토리지에서 이전 설정 불러오기
-        window.onload = () => {
-            if(localStorage.getItem('icr')) document.getElementById('icr').value = localStorage.getItem('icr');
-            if(localStorage.getItem('isf')) document.getElementById('isf').value = localStorage.getItem('isf');
-        };
-
-        function calculateInsulin() {
-            const bg = parseFloat(document.getElementById('currentBG').value) || 0;
-            const carbs = parseFloat(document.getElementById('carbs').value) || 0;
-            const icr = parseFloat(document.getElementById('icr').value) || 15;
-            const isf = parseFloat(document.getElementById('isf').value) || 50;
-
-            // 설정값 저장
-            localStorage.setItem('icr', icr);
-            localStorage.setItem('isf', isf);
-
-            if (bg === 0 && carbs === 0) {
-                alert("혈당이나 탄수화물을 입력해주세요.");
-                return;
-            }
-
-            // 1. 식사 인슐린: 탄수화물 / ICR
-            const mealInsulin = carbs / icr;
-            
-            // 2. 교정 인슐린: (현재혈당 - 목표혈당) / ISF
-            const correctionInsulin = (bg - TARGET_BG) / isf;
-
-            // 3. 총 인슐린 (0보다 작으면 0으로 처리)
-            let total = mealInsulin + correctionInsulin;
-            if (total < 0) total = 0;
-
-            // 4. 0.5 단위로 반올림 (소아용 펜 기준)
-            const roundedTotal = (Math.round(total * 2) / 2).toFixed(1);
-
-            document.getElementById('totalResult').innerText = roundedTotal;
-        }
-    </script>
-</body>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
+
