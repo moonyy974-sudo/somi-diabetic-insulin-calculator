@@ -1,1 +1,54 @@
 
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>소미 인슐린 계산기</title>
+    <style>
+        body { font-family: -apple-system, sans-serif; background-color: #f8f9fa; margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .container { background: white; width: 90%; max-width: 380px; padding: 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        h1 { color: #007bff; text-align: center; font-size: 24px; margin-bottom: 25px; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; color: #333; }
+        input { width: 100%; padding: 15px; margin-bottom: 20px; border: 2px solid #eee; border-radius: 12px; font-size: 18px; box-sizing: border-box; }
+        input:focus { border-color: #007bff; outline: none; }
+        button { width: 100%; padding: 18px; background: #007bff; color: white; border: none; border-radius: 12px; font-size: 20px; font-weight: bold; cursor: pointer; }
+        #result-box { margin-top: 25px; padding: 20px; background: #e7f3ff; border-radius: 12px; text-align: center; display: none; }
+        .result-title { font-size: 16px; color: #555; }
+        .result-value { font-size: 32px; color: #007bff; font-weight: bold; margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>소미 인슐린 계산기 💉</h1>
+        <label>현재 혈당 (mg/dL)</label>
+        <input type="number" id="bg" placeholder="혈당 입력">
+        
+        <label>먹을 탄수화물 (g)</label>
+        <input type="number" id="cho" placeholder="탄수화물 입력">
+        
+        <button onclick="calc()">계산하기</button>
+
+        <div id="result-box">
+            <div class="result-title">필요한 인슐린</div>
+            <div class="result-value"><span id="val">0</span> 단위</div>
+        </div>
+    </div>
+    <script>
+        function calc() {
+            const bg = parseFloat(document.getElementById('bg').value);
+            const cho = parseFloat(document.getElementById('cho').value);
+            if(!bg || !cho) return alert('값을 입력해주세요!');
+            
+            // 일반적인 예시 계수 (의사 선생님과 상의한 값으로 수정 가능)
+            const target = 100; // 목표 혈당
+            const isf = 50;     // 교정 계수
+            const icr = 15;     // 탄수화물 계수
+            
+            const dose = ((bg - target) / isf) + (cho / icr);
+            document.getElementById('val').innerText = Math.max(0, dose).toFixed(1);
+            document.getElementById('result-box').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
